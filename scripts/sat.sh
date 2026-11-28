@@ -22,11 +22,18 @@ code=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H "X-Api-Key: $OPS_KEY" -
        "$BASE_URL/api/v1/reservations")
 expect "SAT-2b ops-console sin scope reserve => 403" 403 "$code"
 
-# SAT-3 reserva FEFO (US-02)
-body='{"sku":"SKU-1001","location":"BOD-UIO","quantity":35,"destination":"PEDIDO-SAT"}'
+# SAT-3 reserva FEFO (US-02). Cantidad pequena para que el guion sea re-ejecutable (defecto D-01, docs/sat.md).
+QTY="${SAT_QTY:-5}"
+today=$(date -u +%F)
+curl -s -H "X-Api-Key: $OPS_KEY" "$BASE_URL/api/v1/inventory?sku=SKU-1001&sort=expiresOn" > /tmp/sat_lots.json
+avail=$(jq --arg t "$today" '[.items[] | select(.expiresOn >= $t) | .available] | add // 0' /tmp/sat_lots.json)
+[ "$avail" -ge "$QTY" ] || fail "SAT-3 precondicion" "saldo SKU-1001 >= $QTY" "$avail (reiniciar datos: docker compose down -v && docker compose up -d)"
+fefo_lot=$(jq -r --arg t "$today" '[.items[] | select(.expiresOn >= $t and .available > 0)] | sort_by(.expiresOn) | .[0].lotCode' /tmp/sat_lots.json)
+body="{\"sku\":\"SKU-1001\",\"location\":\"BOD-UIO\",\"quantity\":$QTY,\"destination\":\"PEDIDO-SAT\"}"
 code=$(curl -s -o /tmp/sat_res.json -w '%{http_code}' -X POST -H "X-Api-Key: $FULFILLMENT_KEY" \
        -H "Idempotency-Key: $KEY" -H 'Content-Type: application/json' -d "$body" "$BASE_URL/api/v1/reservations")
 expect "SAT-3 POST reservations => 201" 201 "$code"
+expect "SAT-3b FEFO: primer lote asignado es el no vencido que vence antes" "$fefo_lot" "$(jq -r '.lines[0].lotCode' /tmp/sat_res.json)"
 
 # SAT-4 repetir la misma peticion => 200 y misma reserva (US-02 idempotencia)
 code=$(curl -s -o /tmp/sat_res2.json -w '%{http_code}' -X POST -H "X-Api-Key: $FULFILLMENT_KEY" \
@@ -51,12 +58,16 @@ for i in $(seq 1 15); do
 done
 [ "$ok" = 1 ] && pass "SAT-6 dashboard refleja SKU-1001 con lastUpdatedAt" || fail "SAT-6 dashboard" "fila SKU-1001" "ausente"
 
-# SAT-7 reposicion (US-03): SKU-2002 tiene 25 u. y punto de reorden 20; reservar 10 lo deja en 15 (< 20).
-# 201 en la primera corrida; 409 si corridas previas ya agotaron el stock semilla (la sugerencia sigue abierta).
+# SAT-7 reposicion (US-03): SKU-2002 tiene 25 u. semilla y punto de reorden 20.
+# La cantidad se calcula sobre el saldo actual para que el guion sea re-ejecutable (defecto D-01, docs/sat.md):
+# saldo >= 20 -> reservar hasta dejar 15 (< 20); saldo 1..19 -> reservar 1 (ya esta bajo el punto de reorden).
+avail=$(curl -s -H "X-Api-Key: $OPS_KEY" "$BASE_URL/api/v1/inventory?sku=SKU-2002" | jq '[.items[].available] | add // 0')
+if [ "$avail" -ge 20 ]; then qty=$((avail - 15)); elif [ "$avail" -ge 1 ]; then qty=1; else
+  fail "SAT-7 precondicion" "saldo SKU-2002 > 0" "0 (reiniciar datos: docker compose down -v && docker compose up -d)"; fi
 code=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H "X-Api-Key: $FULFILLMENT_KEY" -H "Idempotency-Key: $KEY-s2" \
-       -H 'Content-Type: application/json' -d '{"sku":"SKU-2002","location":"BOD-UIO","quantity":10,"destination":"PEDIDO-SAT"}' \
+       -H 'Content-Type: application/json' -d "{\"sku\":\"SKU-2002\",\"location\":\"BOD-UIO\",\"quantity\":$qty,\"destination\":\"PEDIDO-SAT\"}" \
        "$BASE_URL/api/v1/reservations")
-case "$code" in 201|409) pass "SAT-7a reserva SKU-2002 => $code";; *) fail "SAT-7a" "201|409" "$code";; esac
+expect "SAT-7a reserva SKU-2002 ($qty u.) => 201" 201 "$code"
 sid=""
 for i in $(seq 1 15); do
   sid=$(curl -s -H "X-Api-Key: $OPS_KEY" "$BASE_URL/api/v1/replenishment/suggestions?status=OPEN&sku=SKU-2002" | jq -r '.[0].id // empty')

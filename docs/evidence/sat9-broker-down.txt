@@ -1,0 +1,8 @@
+# SAT-9 2026-11-28T16:30:39Z
+ Container smart-inventory-rabbitmq-1 Stopped 
+readiness con broker caido: 503
+POST reserva: 201
+outbox_pending con broker caido: 1.0
+ Container smart-inventory-rabbitmq-1 Started 
+outbox_pending tras reiniciar broker (~6 s): 0.0
+readiness: 200
