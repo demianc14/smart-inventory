@@ -1,0 +1,859 @@
+{
+	"@programName": "ZAP",
+	"@version": "2.17.0",
+	"@generated": "Sat, 28 Nov 2026 16:50:04",
+	"created": "2026-11-28T16:50:04.876843134Z",
+	"insights":[
+		{
+			"level": "Medium",
+			"reason": "Exceeded High",
+			"site": "http://app:8080",
+			"key": "insight.code.4xx",
+			"description": "Percentage of responses with status code 4xx",
+			"statistic": "99"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://app:8080",
+			"key": "insight.endpoint.ctype.application/json",
+			"description": "Percentage of endpoints with content type application/json",
+			"statistic": "8"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://app:8080",
+			"key": "insight.endpoint.ctype.application/problem+json",
+			"description": "Percentage of endpoints with content type application/problem+json",
+			"statistic": "91"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://app:8080",
+			"key": "insight.endpoint.method.GET",
+			"description": "Percentage of endpoints with method GET",
+			"statistic": "70"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://app:8080",
+			"key": "insight.endpoint.method.POST",
+			"description": "Percentage of endpoints with method POST",
+			"statistic": "29"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://app:8080",
+			"key": "insight.endpoint.total",
+			"description": "Count of total endpoints",
+			"statistic": "37"
+		}
+	],
+	"site":[ 
+		{
+			"@name": "http://app:8080",
+			"@host": "app",
+			"@port": "8080",
+			"@ssl": "false",
+			"alerts": [ 
+				{
+					"pluginid": "100000",
+					"alertRef": "100000-1",
+					"alert": "A Client Error response code was returned by the server",
+					"name": "A Client Error response code was returned by the server",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>A response code of 404 was returned by the server.</p><p>This may indicate that the application is failing to handle unexpected input correctly.</p><p>Raised by the 'Alert on HTTP Response Code Error' script</p>",
+					"instances":[ 
+						{
+							"id": "9",
+							"uri": "http://app:8080",
+							"nodeName": "http:\/\/app:8080",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "1642",
+							"uri": "http://app:8080/",
+							"nodeName": "http:\/\/app:8080\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "2",
+							"uri": "http://app:8080/4579575318071187083",
+							"nodeName": "http:\/\/app:8080\/4579575318071187083",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "10",
+							"uri": "http://app:8080/api",
+							"nodeName": "http:\/\/app:8080\/api",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "1644",
+							"uri": "http://app:8080/api/",
+							"nodeName": "http:\/\/app:8080\/api\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "3",
+							"uri": "http://app:8080/api/4059448650373717856",
+							"nodeName": "http:\/\/app:8080\/api\/4059448650373717856",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "11",
+							"uri": "http://app:8080/api/v1",
+							"nodeName": "http:\/\/app:8080\/api\/v1",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "171",
+							"uri": "http://app:8080/api/v1",
+							"nodeName": "http:\/\/app:8080\/api\/v1",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "1647",
+							"uri": "http://app:8080/api/v1/",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "4",
+							"uri": "http://app:8080/api/v1/5965313419652285089",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/5965313419652285089",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "12",
+							"uri": "http://app:8080/api/v1/dashboard",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/dashboard",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "173",
+							"uri": "http://app:8080/api/v1/dashboard",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/dashboard",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "1648",
+							"uri": "http://app:8080/api/v1/dashboard/",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/dashboard\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "5",
+							"uri": "http://app:8080/api/v1/dashboard/5176408309031857778",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/dashboard\/5176408309031857778",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "1649",
+							"uri": "http://app:8080/api/v1/dashboard/inventory/",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/dashboard\/inventory\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "15",
+							"uri": "http://app:8080/api/v1/inventory?sku=http%3A%2F%2Fwww.google.com%2F&location=location&lot=lot&page=0&size=20&sort=expiresOn&order=asc",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/inventory (location,lot,order,page,size,sku,sort)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "36",
+							"uri": "http://app:8080/api/v1/inventory?sku=www.google.com&location=location&lot=lot&page=0&size=20&sort=expiresOn&order=asc",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/inventory (location,lot,order,page,size,sku,sort)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "1651",
+							"uri": "http://app:8080/api/v1/inventory/",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/inventory\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "14",
+							"uri": "http://app:8080/api/v1/replenishment",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/replenishment",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "1653",
+							"uri": "http://app:8080/api/v1/replenishment/",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/replenishment\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "6",
+							"uri": "http://app:8080/api/v1/replenishment/7352127336620817754",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/replenishment\/7352127336620817754",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "17",
+							"uri": "http://app:8080/api/v1/replenishment/suggestions",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/replenishment\/suggestions",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "0",
+							"uri": "http://app:8080/api/v1/replenishment/suggestions?status=OPEN&sku=sku&supplier=supplier&limit=50",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/replenishment\/suggestions (limit,sku,status,supplier)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "1654",
+							"uri": "http://app:8080/api/v1/replenishment/suggestions/",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/replenishment\/suggestions\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "7",
+							"uri": "http://app:8080/api/v1/replenishment/suggestions/5826980662544304075",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/replenishment\/suggestions\/5826980662544304075",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "20",
+							"uri": "http://app:8080/api/v1/replenishment/suggestions/id",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/replenishment\/suggestions\/id",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "1656",
+							"uri": "http://app:8080/api/v1/replenishment/suggestions/id/",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/replenishment\/suggestions\/id\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "8",
+							"uri": "http://app:8080/api/v1/replenishment/suggestions/id/5238998874537800932",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/replenishment\/suggestions\/id\/5238998874537800932",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "1866",
+							"uri": "http://app:8080/api/v1/replenishment/suggestions/id/actuator/health",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/replenishment\/suggestions\/id\/actuator\/health",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "1",
+							"uri": "http://app:8080/api/v1/replenishment/suggestions/id/approve",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/replenishment\/suggestions\/id\/approve",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "1641",
+							"uri": "http://app:8080/api/v1/replenishment/suggestions/id/approve/",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/replenishment\/suggestions\/id\/approve\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "566",
+							"uri": "http://app:8080/api/v1/reservations",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/reservations ()({sku,location,quantity,destination})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "13",
+							"uri": "http://app:8080/api/v1/reservations",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/reservations ()({sku,location,quantity,destination})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "38",
+							"uri": "http://app:8080/api/v1/reservations",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/reservations ()({sku,location,quantity,destination})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "1640",
+							"uri": "http://app:8080/api/v1/reservations/",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/reservations\/ ()({sku,location,quantity,destination})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "1234",
+							"uri": "http://app:8080/computeMetadata/v1/",
+							"nodeName": "http:\/\/app:8080\/computeMetadata\/v1\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "1223",
+							"uri": "http://app:8080/latest/meta-data/",
+							"nodeName": "http:\/\/app:8080\/latest\/meta-data\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "1279",
+							"uri": "http://app:8080/metadata/instance",
+							"nodeName": "http:\/\/app:8080\/metadata\/instance",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "1283",
+							"uri": "http://app:8080/metadata/v1",
+							"nodeName": "http:\/\/app:8080\/metadata\/v1",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "1246",
+							"uri": "http://app:8080/opc/v1/instance/",
+							"nodeName": "http:\/\/app:8080\/opc\/v1\/instance\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "1258",
+							"uri": "http://app:8080/opc/v2/instance/",
+							"nodeName": "http:\/\/app:8080\/opc\/v2\/instance\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "1290",
+							"uri": "http://app:8080/openstack/latest/meta_data.json",
+							"nodeName": "http:\/\/app:8080\/openstack\/latest\/meta_data.json",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						}
+					],
+					"count": "42",
+					"systemic": false,
+					"solution": "",
+					"otherinfo": "",
+					"reference": "",
+					"cweid": "388",
+					"wascid": "20",
+					"sourceid": "27"
+				},
+				{
+					"pluginid": "10049",
+					"alertRef": "10049-1",
+					"alert": "Non-Storable Content",
+					"name": "Non-Storable Content",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The response contents are not storable by caching components such as proxy servers. If the response does not contain sensitive, personal or user-specific information, it may benefit from being stored and cached, to improve performance.</p>",
+					"instances":[ 
+						{
+							"id": "344",
+							"uri": "http://app:8080/api/v1/dashboard/inventory",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/dashboard\/inventory",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "no-store",
+							"otherinfo": ""
+						},
+						{
+							"id": "342",
+							"uri": "http://app:8080/api/v1/inventory?sku=sku&location=location&lot=lot&page=0&size=20&sort=expiresOn&order=asc",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/inventory (location,lot,order,page,size,sku,sort)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "no-store",
+							"otherinfo": ""
+						},
+						{
+							"id": "345",
+							"uri": "http://app:8080/api/v1/replenishment/suggestions?status=OPEN&sku=sku&supplier=supplier&limit=50",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/replenishment\/suggestions (limit,sku,status,supplier)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "no-store",
+							"otherinfo": ""
+						},
+						{
+							"id": "343",
+							"uri": "http://app:8080/api/v1/replenishment/suggestions/id/approve",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/replenishment\/suggestions\/id\/approve",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "no-store",
+							"otherinfo": ""
+						},
+						{
+							"id": "341",
+							"uri": "http://app:8080/api/v1/reservations",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/reservations ()({sku,location,quantity,destination})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "no-store",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": false,
+					"solution": "<p>The content may be marked as storable by ensuring that the following conditions are satisfied:</p><p>The request method must be understood by the cache and defined as being cacheable (\"GET\", \"HEAD\", and \"POST\" are currently defined as cacheable)</p><p>The response status code must be understood by the cache (one of the 1XX, 2XX, 3XX, 4XX, or 5XX response classes are generally understood)</p><p>The \"no-store\" cache directive must not appear in the request or response header fields</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"private\" response directive must not appear in the response</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"Authorization\" header field must not appear in the request, unless the response explicitly allows it (using one of the \"must-revalidate\", \"public\", or \"s-maxage\" Cache-Control response directives)</p><p>In addition to the conditions above, at least one of the following conditions must also be satisfied by the response:</p><p>It must contain an \"Expires\" header field</p><p>It must contain a \"max-age\" response directive</p><p>For \"shared\" caches such as \"proxy\" caches, it must contain a \"s-maxage\" response directive</p><p>It must contain a \"Cache Control Extension\" that allows it to be cached</p><p>It must have a status code that is defined as cacheable by default (200, 203, 204, 206, 300, 301, 404, 405, 410, 414, 501).</p>",
+					"otherinfo": "",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
+					"cweid": "524",
+					"wascid": "13",
+					"sourceid": "11"
+				},
+				{
+					"pluginid": "90005",
+					"alertRef": "90005-3",
+					"alert": "Sec-Fetch-Dest Header is Missing",
+					"name": "Sec-Fetch-Dest Header is Missing",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>Specifies how and where the data would be used. For instance, if the value is audio, then the requested resource must be audio data and not any other type of resource.</p>",
+					"instances":[ 
+						{
+							"id": "364",
+							"uri": "http://app:8080/api/v1/dashboard/inventory",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/dashboard\/inventory",
+							"method": "GET",
+							"param": "Sec-Fetch-Dest",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "362",
+							"uri": "http://app:8080/api/v1/inventory?sku=sku&location=location&lot=lot&page=0&size=20&sort=expiresOn&order=asc",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/inventory (location,lot,order,page,size,sku,sort)",
+							"method": "GET",
+							"param": "Sec-Fetch-Dest",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "354",
+							"uri": "http://app:8080/api/v1/replenishment/suggestions?status=OPEN&sku=sku&supplier=supplier&limit=50",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/replenishment\/suggestions (limit,sku,status,supplier)",
+							"method": "GET",
+							"param": "Sec-Fetch-Dest",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "355",
+							"uri": "http://app:8080/api/v1/replenishment/suggestions/id/approve",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/replenishment\/suggestions\/id\/approve",
+							"method": "POST",
+							"param": "Sec-Fetch-Dest",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "369",
+							"uri": "http://app:8080/api/v1/reservations",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/reservations ()({sku,location,quantity,destination})",
+							"method": "POST",
+							"param": "Sec-Fetch-Dest",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": false,
+					"solution": "<p>Ensure that Sec-Fetch-Dest header is included in request headers.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Dest</p>",
+					"cweid": "352",
+					"wascid": "9",
+					"sourceid": "11"
+				},
+				{
+					"pluginid": "90005",
+					"alertRef": "90005-2",
+					"alert": "Sec-Fetch-Mode Header is Missing",
+					"name": "Sec-Fetch-Mode Header is Missing",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>Allows to differentiate between requests for navigating between HTML pages and requests for loading resources like images, audio etc.</p>",
+					"instances":[ 
+						{
+							"id": "359",
+							"uri": "http://app:8080/api/v1/dashboard/inventory",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/dashboard\/inventory",
+							"method": "GET",
+							"param": "Sec-Fetch-Mode",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "361",
+							"uri": "http://app:8080/api/v1/inventory?sku=sku&location=location&lot=lot&page=0&size=20&sort=expiresOn&order=asc",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/inventory (location,lot,order,page,size,sku,sort)",
+							"method": "GET",
+							"param": "Sec-Fetch-Mode",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "353",
+							"uri": "http://app:8080/api/v1/replenishment/suggestions?status=OPEN&sku=sku&supplier=supplier&limit=50",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/replenishment\/suggestions (limit,sku,status,supplier)",
+							"method": "GET",
+							"param": "Sec-Fetch-Mode",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "352",
+							"uri": "http://app:8080/api/v1/replenishment/suggestions/id/approve",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/replenishment\/suggestions\/id\/approve",
+							"method": "POST",
+							"param": "Sec-Fetch-Mode",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "365",
+							"uri": "http://app:8080/api/v1/reservations",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/reservations ()({sku,location,quantity,destination})",
+							"method": "POST",
+							"param": "Sec-Fetch-Mode",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": false,
+					"solution": "<p>Ensure that Sec-Fetch-Mode header is included in request headers.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Mode</p>",
+					"cweid": "352",
+					"wascid": "9",
+					"sourceid": "11"
+				},
+				{
+					"pluginid": "90005",
+					"alertRef": "90005-1",
+					"alert": "Sec-Fetch-Site Header is Missing",
+					"name": "Sec-Fetch-Site Header is Missing",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>Specifies the relationship between request initiator's origin and target's origin.</p>",
+					"instances":[ 
+						{
+							"id": "358",
+							"uri": "http://app:8080/api/v1/dashboard/inventory",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/dashboard\/inventory",
+							"method": "GET",
+							"param": "Sec-Fetch-Site",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "348",
+							"uri": "http://app:8080/api/v1/inventory?sku=sku&location=location&lot=lot&page=0&size=20&sort=expiresOn&order=asc",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/inventory (location,lot,order,page,size,sku,sort)",
+							"method": "GET",
+							"param": "Sec-Fetch-Site",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "349",
+							"uri": "http://app:8080/api/v1/replenishment/suggestions?status=OPEN&sku=sku&supplier=supplier&limit=50",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/replenishment\/suggestions (limit,sku,status,supplier)",
+							"method": "GET",
+							"param": "Sec-Fetch-Site",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "351",
+							"uri": "http://app:8080/api/v1/replenishment/suggestions/id/approve",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/replenishment\/suggestions\/id\/approve",
+							"method": "POST",
+							"param": "Sec-Fetch-Site",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "357",
+							"uri": "http://app:8080/api/v1/reservations",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/reservations ()({sku,location,quantity,destination})",
+							"method": "POST",
+							"param": "Sec-Fetch-Site",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": false,
+					"solution": "<p>Ensure that Sec-Fetch-Site header is included in request headers.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Site</p>",
+					"cweid": "352",
+					"wascid": "9",
+					"sourceid": "11"
+				},
+				{
+					"pluginid": "90005",
+					"alertRef": "90005-4",
+					"alert": "Sec-Fetch-User Header is Missing",
+					"name": "Sec-Fetch-User Header is Missing",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>Specifies if a navigation request was initiated by a user.</p>",
+					"instances":[ 
+						{
+							"id": "371",
+							"uri": "http://app:8080/api/v1/dashboard/inventory",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/dashboard\/inventory",
+							"method": "GET",
+							"param": "Sec-Fetch-User",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "374",
+							"uri": "http://app:8080/api/v1/inventory?sku=sku&location=location&lot=lot&page=0&size=20&sort=expiresOn&order=asc",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/inventory (location,lot,order,page,size,sku,sort)",
+							"method": "GET",
+							"param": "Sec-Fetch-User",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "366",
+							"uri": "http://app:8080/api/v1/replenishment/suggestions?status=OPEN&sku=sku&supplier=supplier&limit=50",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/replenishment\/suggestions (limit,sku,status,supplier)",
+							"method": "GET",
+							"param": "Sec-Fetch-User",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "356",
+							"uri": "http://app:8080/api/v1/replenishment/suggestions/id/approve",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/replenishment\/suggestions\/id\/approve",
+							"method": "POST",
+							"param": "Sec-Fetch-User",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "373",
+							"uri": "http://app:8080/api/v1/reservations",
+							"nodeName": "http:\/\/app:8080\/api\/v1\/reservations ()({sku,location,quantity,destination})",
+							"method": "POST",
+							"param": "Sec-Fetch-User",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": false,
+					"solution": "<p>Ensure that Sec-Fetch-User header is included in user initiated requests.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-User</p>",
+					"cweid": "352",
+					"wascid": "9",
+					"sourceid": "11"
+				}
+			]
+		}
+	],
+	"sequences":[
+	]
+
+}

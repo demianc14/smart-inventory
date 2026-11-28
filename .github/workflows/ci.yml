@@ -149,9 +149,23 @@ jobs:
           # prueba, configurar el header X-Api-Key en un ZAP context (ver README, seccion DAST).
           cmd_options: '-a'
           fail_action: false          # los hallazgos se triagean en docs/security-findings.md
+      - name: ZAP API scan activo y autenticado (cuenta de prueba; ver docs/security-findings.md)
+        env:
+          STAGING_URL: ${{ secrets.STAGING_URL }}
+          ZAP_KEY: ${{ secrets.STAGING_FULFILLMENT_KEY }}
+        run: |
+          mkdir -p zap && chmod 777 zap
+          docker run --rm -v "$PWD/zap:/zap/wrk:rw" -v "$PWD/contracts:/zap/contracts:ro" \
+            -e ZAP_AUTH_HEADER=X-Api-Key -e ZAP_AUTH_HEADER_VALUE="$ZAP_KEY" \
+            ghcr.io/zaproxy/zaproxy:stable zap-api-scan.py -t /zap/contracts/openapi.yaml -f openapi \
+            -O "$STAGING_URL" -a -I -r api-scan.html -J api-scan.json
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: dast-report, path: report_html.html }
+        with:
+          name: dast-report
+          path: |
+            report_html.html
+            zap/api-scan.*
 
   release:                            # Gate 7: tag semver + changelog + evidencia
     if: startsWith(github.ref, 'refs/tags/v')

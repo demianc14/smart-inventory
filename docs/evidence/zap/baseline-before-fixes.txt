@@ -1,0 +1,9 @@
+# ZAP baseline ANTES de las correcciones Z-01..Z-03 (2026-11-28)
+WARN-NEW: X-Content-Type-Options Header Missing [10021] x 1 
+WARN-NEW: Information Disclosure - Debug Error Messages [10023] x 4 
+WARN-NEW: Non-Storable Content [10049] x 6 
+WARN-NEW: Cross-Origin-Resource-Policy Header Missing or Invalid [90004] x 1 
+WARN-NEW: Sec-Fetch-Dest Header is Missing [90005] x 20 
+WARN-NEW: Application Error Disclosure [90022] x 3 
+FAIL-NEW: 0	FAIL-INPROG: 0	WARN-NEW: 6	WARN-INPROG: 0	INFO: 0	IGNORE: 0	PASS: 65
+	Job spider error accessing URL http://app:8080/ status code returned : 500 expected 200
