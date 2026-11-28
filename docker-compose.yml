@@ -30,7 +30,7 @@ services:
       DB_PASSWORD: ${DB_PASSWORD:-inventory}
       RABBIT_HOST: rabbitmq
       RATE_LIMIT_STRATEGY: ${RATE_LIMIT_STRATEGY:-token-bucket}
-    ports: ["8080:8080"]
+    ports: ["${APP_PORT:-8080}:8080"]
 
   prometheus:
     image: prom/prometheus:v2.54.1
