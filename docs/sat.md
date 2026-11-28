@@ -17,7 +17,7 @@ Columnas *Observado* y *Responsable* las completa el equipo en cada ejecución (
 | SAT-7 | US-03 | Reservar SKU-2002 hasta quedar bajo el punto de reorden 20 (10 u. en la 1.ª corrida, 1 u. después) y `GET /replenishment/suggestions?status=OPEN&sku=SKU-2002` | Una sola sugerencia abierta (disponible 15 < 20); repetir eventos no la duplica | 201; una sola sugerencia `OPEN` | _completar_ |
 | SAT-8 | US-03 | `POST …/{id}/approve` dos veces | 200 la primera; 409 `INVALID_TRANSITION` la segunda | 200 y luego 409 | _completar_ |
 | SAT-9 | NFR disponibilidad | Detener RabbitMQ, reservar, reiniciar RabbitMQ | La reserva responde 201; el evento sale al volver el broker (`outbox_pending` baja a 0) | Reserva 201 con broker caído; `outbox_pending` 1 → 0 ~6 s tras reiniciar. Readiness = 503 mientras el broker está caído (ver nota) | _completar_ |
-| SAT-10 | NFR rendimiento | `k6 run perf/reserve.js` | p95 consulta < 200 ms, reserva < 400 ms | Ver `docs/performance.md` | _completar_ |
+| SAT-10 | NFR rendimiento | `k6 run perf/reserve.js` | p95 consulta < 200 ms, reserva < 400 ms | Consulta p95 9,3 ms; reserva p95 19,6 ms; 0 % errores (`docs/performance.md`) | _completar_ |
 
 ## Defectos encontrados y corregidos
 

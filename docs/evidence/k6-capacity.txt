@@ -1,0 +1,24 @@
+
+     ✓ consulta 200
+     ✓ reserva 201
+
+     checks...........................................: 100.00% 18000 out of 18000
+     data_received....................................: 9.6 MB  160 kB/s
+     data_sent........................................: 3.5 MB  58 kB/s
+     http_req_blocked.................................: avg=4.68µs   min=583ns    med=1.95µs   p(90)=6µs      p(95)=9.04µs   p(99)=53.83µs  max=967.92µs
+     http_req_connecting..............................: avg=1.37µs   min=0s       med=0s       p(90)=0s       p(95)=0s       p(99)=23.44µs  max=903.38µs
+     http_req_duration................................: avg=1.63ms   min=160.75µs med=776.92µs p(90)=3.29ms   p(95)=4.5ms    p(99)=8.15ms   max=179.05ms
+       { expected_response:true }.....................: avg=1.63ms   min=160.75µs med=776.92µs p(90)=3.29ms   p(95)=4.5ms    p(99)=8.15ms   max=179.05ms
+     ✓ { scenario:commands,expected_response:true }...: avg=3.31ms   min=815.71µs med=2.37ms   p(90)=4.87ms   p(95)=6.03ms   p(99)=13.14ms  max=179.05ms
+     ✓ { scenario:queries,expected_response:true }....: avg=802.03µs min=160.75µs med=456.69µs p(90)=1.38ms   p(95)=1.91ms   p(99)=4.42ms   max=101.37ms
+   ✓ http_req_failed..................................: 0.00%   0 out of 18000
+     http_req_receiving...............................: avg=69.32µs  min=5.7µs    med=43.2µs   p(90)=131.62µs p(95)=191.29µs p(99)=431.68µs max=6.97ms  
+     http_req_sending.................................: avg=10.58µs  min=1.62µs   med=6.33µs   p(90)=18.54µs  p(95)=25.33µs  p(99)=47.42µs  max=2.37ms  
+     http_req_tls_handshaking.........................: avg=0s       min=0s       med=0s       p(90)=0s       p(95)=0s       p(99)=0s       max=0s      
+     http_req_waiting.................................: avg=1.55ms   min=142.71µs med=697.67µs p(90)=3.17ms   p(95)=4.32ms   p(99)=7.99ms   max=178.74ms
+     http_reqs........................................: 18000   299.995448/s
+     iteration_duration...............................: avg=1.71ms   min=189.12µs med=859.69µs p(90)=3.4ms    p(95)=4.65ms   p(99)=8.34ms   max=179.55ms
+     iterations.......................................: 18000   299.995448/s
+     vus..............................................: 1       min=0              max=2 
+     vus_max..........................................: 40      min=40             max=40
+
