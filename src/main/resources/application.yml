@@ -13,8 +13,11 @@ spring:
     username: ${RABBIT_USER:guest}
     password: ${RABBIT_PASSWORD:guest}
     publisher-confirm-type: correlated
+    template:
+      observation-enabled: true          # span de publicacion + propagacion de traceparent en cabeceras AMQP
     listener:
       simple:
+        observation-enabled: true        # span del consumidor enlazado al de publicacion
         concurrency: 2
         max-concurrency: 4
         prefetch: 10
