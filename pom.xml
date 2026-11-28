@@ -20,6 +20,8 @@
     <java.version>21</java.version>
     <springdoc.version>2.6.0</springdoc.version>
     <swagger-parser.version>2.1.22</swagger-parser.version>
+    <!-- 1.20.x usa la API Docker 1.32; Docker Engine 29 exige >= 1.40 -->
+    <testcontainers.version>1.21.4</testcontainers.version>
   </properties>
 
   <dependencies>
