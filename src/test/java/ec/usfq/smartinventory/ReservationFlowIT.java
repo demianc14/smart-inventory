@@ -25,7 +25,16 @@ import org.junit.jupiter.api.Test;
 import org.springframework.amqp.core.Message;
 import org.springframework.amqp.core.MessageProperties;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.web.servlet.MockMvc;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
@@ -38,6 +47,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
  * El broker se desactiva: aqui se prueba commit/rollback, outbox, idempotencia y concurrencia.
  */
 @Testcontainers
+@AutoConfigureMockMvc
 @SpringBootTest(properties = {"app.outbox.enabled=false", "spring.rabbitmq.listener.simple.auto-startup=false"})
 class ReservationFlowIT {
 
@@ -56,6 +66,7 @@ class ReservationFlowIT {
     @Autowired ReplenishmentConsumer replenishmentConsumer;
     @Autowired ReplenishmentService replenishmentService;
     @Autowired ObjectMapper mapper;
+    @Autowired MockMvc mvc;
 
     private static ReservationService.Command cmd(String sku, String key, int qty) {
         return new ReservationService.Command("test-client", key, sku, "BOD-T", qty, "PEDIDO-1", "req-" + key);
@@ -172,5 +183,24 @@ class ReservationFlowIT {
         UUID suggestionId = UUID.fromString(opened.path("payload").path("suggestionId").asText());
         replenishmentService.approve(suggestionId, "it-purchasing", "req-approve-it");
         assertConforms(lastOutboxEvent("replenishment.suggestion-approved", sku));
+    }
+
+    /** Regresion DAST Z-01: errores del cliente no se reportan como 500; Z-02..Z-04: cabeceras de seguridad. */
+    @Test
+    void clientErrorsAreNot500AndCarrySecurityHeaders() throws Exception {
+        String problem = "application/problem+json";
+        mvc.perform(get("/no-existe").header("X-Api-Key", "dev-ops-key"))
+                .andExpect(status().isNotFound()).andExpect(content().contentTypeCompatibleWith(problem))
+                .andExpect(jsonPath("$.requestId").exists());
+        mvc.perform(delete("/api/v1/inventory").header("X-Api-Key", "dev-ops-key"))
+                .andExpect(status().isMethodNotAllowed()).andExpect(header().exists("Allow"));
+        mvc.perform(post("/api/v1/reservations").header("X-Api-Key", "dev-fulfillment-key")
+                        .header("Idempotency-Key", "key-415-test").contentType("text/plain").content("x"))
+                .andExpect(status().isUnsupportedMediaType());
+        mvc.perform(get("/api/v1/inventory"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(header().string("X-Content-Type-Options", "nosniff"))
+                .andExpect(header().string("Cache-Control", "no-store"))
+                .andExpect(header().string("Cross-Origin-Resource-Policy", "same-origin"));
     }
 }

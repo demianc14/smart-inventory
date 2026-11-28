@@ -14,6 +14,7 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.jdbc.CannotGetJdbcConnectionException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingRequestHeaderException;
+import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
@@ -77,6 +78,14 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(Exception.class)
     ResponseEntity<Map<String, Object>> unexpected(Exception ex) {
+        // Errores del propio Spring MVC que ya traen su estado (404 ruta inexistente, 405 metodo, 415 media type...):
+        // son errores del cliente, no fallos del servidor. Antes caian aqui y respondian 500 (hallazgo DAST Z-01).
+        if (ex instanceof ErrorResponse er && er.getStatusCode().is4xxClientError()) {
+            int status = er.getStatusCode().value();
+            var resp = respond(status, "HTTP_" + status, er.getBody().getTitle(), null);
+            return ResponseEntity.status(status).headers(er.getHeaders()).contentType(resp.getHeaders().getContentType())
+                    .body(resp.getBody());
+        }
         log.error("unhandled error", ex);
         return respond(500, "INTERNAL_ERROR", "Unexpected error; quote requestId when reporting", null);
     }
