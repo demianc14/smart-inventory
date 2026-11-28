@@ -4,7 +4,14 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import ec.usfq.smartinventory.application.ApiException;
+import ec.usfq.smartinventory.application.ReplenishmentService;
+import ec.usfq.smartinventory.contract.EventSchemas;
+import ec.usfq.smartinventory.messaging.ReplenishmentConsumer;
+import java.nio.charset.StandardCharsets;
+import java.util.UUID;
 import ec.usfq.smartinventory.application.ReservationService;
 import ec.usfq.smartinventory.domain.InsufficientStockException;
 import java.util.ArrayList;
@@ -15,6 +22,8 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.Test;
+import org.springframework.amqp.core.Message;
+import org.springframework.amqp.core.MessageProperties;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -44,6 +53,9 @@ class ReservationFlowIT {
 
     @Autowired ReservationService service;
     @Autowired JdbcTemplate jdbc;
+    @Autowired ReplenishmentConsumer replenishmentConsumer;
+    @Autowired ReplenishmentService replenishmentService;
+    @Autowired ObjectMapper mapper;
 
     private static ReservationService.Command cmd(String sku, String key, int qty) {
         return new ReservationService.Command("test-client", key, sku, "BOD-T", qty, "PEDIDO-1", "req-" + key);
@@ -118,5 +130,47 @@ class ReservationFlowIT {
         pool.shutdown();
         assertEquals(33, ok.get(), "100 unidades / 3 por reserva = 33 reservas exitosas");
         assertEquals(99, reserved("IT-CONC"));
+    }
+
+    private JsonNode lastOutboxEvent(String routingKey, String sku) throws Exception {
+        String json = jdbc.queryForObject("""
+                select payload::text from outbox where routing_key = ? and payload->'payload'->>'sku' = ?
+                order by occurred_at desc limit 1""", String.class, routingKey, sku);
+        return mapper.readTree(json);
+    }
+
+    private static void assertConforms(JsonNode event) {
+        var errors = EventSchemas.validate(event);
+        assertTrue(errors.isEmpty(), event.path("eventType").asText() + " no cumple su schema: " + errors);
+    }
+
+    /**
+     * Contrato de eventos con datos reales: los eventos que el codigo escribe en la Outbox cumplen
+     * contracts/schemas; entregar dos veces el mismo evento al consumidor no duplica la sugerencia (US-03).
+     */
+    @Test
+    void producedEventsConformToContractsAndRedeliveryDoesNotDuplicateSuggestion() throws Exception {
+        String sku = "IT-EVT";
+        seed(sku, 25);
+        jdbc.update("insert into reorder_config (sku, reorder_point, target_level, supplier) values (?, 20, 100, 'PROV-IT')", sku);
+        service.reserve(cmd(sku, "key-evt-0001", 10));
+
+        JsonNode reserved = lastOutboxEvent("inventory.stock-reserved", sku);
+        assertConforms(reserved);
+
+        Message msg = new Message(mapper.writeValueAsBytes(reserved), new MessageProperties());
+        replenishmentConsumer.onMessage(msg);
+        replenishmentConsumer.onMessage(msg);   // re-entrega (al-menos-una-vez)
+        assertEquals(1, jdbc.queryForObject(
+                "select count(*) from replenishment_suggestion where sku = ? and status = 'OPEN'", Integer.class, sku));
+
+        JsonNode opened = lastOutboxEvent("replenishment.suggestion-opened", sku);
+        assertConforms(opened);
+        assertEquals(reserved.path("correlationId").asText(), opened.path("correlationId").asText(),
+                "el correlationId se propaga del evento origen al derivado");
+
+        UUID suggestionId = UUID.fromString(opened.path("payload").path("suggestionId").asText());
+        replenishmentService.approve(suggestionId, "it-purchasing", "req-approve-it");
+        assertConforms(lastOutboxEvent("replenishment.suggestion-approved", sku));
     }
 }

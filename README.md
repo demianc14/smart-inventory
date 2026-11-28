@@ -31,7 +31,7 @@ curl -s -H 'X-Api-Key: dev-fulfillment-key' -H 'Idempotency-Key: demo-0001' -H '
 ## Arquitectura (resumen)
 
 `web` (filtros: correlación → autenticación/scope → rate limit; controladores; `problem+json`) → `application` (casos de uso transaccionales) → `domain` (FEFO, reposición: Java puro, sin Spring) · `ratelimit` (token bucket / ventana fija) · `messaging` (Outbox, publicador, consumidores, idempotencia).
-Decisiones en `docs/adr/`. Evento versionado en `docs/events/`. Contrato en `openapi/openapi.yaml`. Runbook en `docs/runbook.md`.
+Decisiones en `docs/adr/`. Contratos en `contracts/`: `openapi.yaml` (HTTP), `asyncapi.yaml` (eventos) y `schemas/*.v1.schema.json` (sobre + payload de cada evento). Runbook en `docs/runbook.md`.
 
 ## Patrones y SOLID (dónde está cada uno)
 

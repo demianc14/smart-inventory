@@ -21,7 +21,7 @@ class OpenApiContractTest {
     private static OpenAPI load() {
         ParseOptions opts = new ParseOptions();
         opts.setResolve(true);
-        SwaggerParseResult r = new OpenAPIV3Parser().readLocation("openapi/openapi.yaml", null, opts);
+        SwaggerParseResult r = new OpenAPIV3Parser().readLocation("contracts/openapi.yaml", null, opts);
         assertTrue(r.getMessages() == null || r.getMessages().isEmpty(), "OpenAPI invalido: " + r.getMessages());
         return r.getOpenAPI();
     }

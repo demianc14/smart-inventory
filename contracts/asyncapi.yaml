@@ -1,0 +1,112 @@
+asyncapi: 3.0.0
+info:
+  title: Smart Inventory · eventos
+  version: 1.0.0
+  description: |
+    Eventos de dominio que smart-inventory publica mediante el patrón Outbox (al-menos-una-vez).
+    Todos comparten el sobre eventId, eventType, schemaVersion, occurredAt, correlationId, producer, payload.
+    Los consumidores deduplican por eventId (tabla processed_event). Tras 3 intentos con backoff
+    exponencial (1 s, 2 s, 4 s) el mensaje se rechaza y va a inventory.dlx -> inventory.dlq (retención 7 días).
+    Versionado: agregar campos opcionales es compatible; quitar o renombrar campos exige schemaVersion 2
+    con doble publicación durante la migración.
+defaultContentType: application/json
+
+servers:
+  local:
+    host: localhost:5672
+    protocol: amqp
+    protocolVersion: 0.9.1
+    description: RabbitMQ de docker compose.
+
+channels:
+  stockReserved:
+    address: inventory.stock-reserved
+    description: Exchange topic smartinventory.events, routing key inventory.stock-reserved.
+    messages:
+      stockReserved: { $ref: '#/components/messages/stockReserved' }
+    bindings:
+      amqp:
+        is: routingKey
+        exchange: { name: smartinventory.events, type: topic, durable: true, autoDelete: false, vhost: / }
+  suggestionOpened:
+    address: replenishment.suggestion-opened
+    description: Exchange topic smartinventory.events, routing key replenishment.suggestion-opened.
+    messages:
+      suggestionOpened: { $ref: '#/components/messages/suggestionOpened' }
+    bindings:
+      amqp:
+        is: routingKey
+        exchange: { name: smartinventory.events, type: topic, durable: true, autoDelete: false, vhost: / }
+  suggestionApproved:
+    address: replenishment.suggestion-approved
+    description: Exchange topic smartinventory.events, routing key replenishment.suggestion-approved.
+    messages:
+      suggestionApproved: { $ref: '#/components/messages/suggestionApproved' }
+    bindings:
+      amqp:
+        is: routingKey
+        exchange: { name: smartinventory.events, type: topic, durable: true, autoDelete: false, vhost: / }
+  dashboardQueue:
+    address: dashboard.q
+    description: Cola del DashboardConsumer (US-04), enlazada a inventory.stock-reserved. DLX inventory.dlx.
+    messages:
+      stockReserved: { $ref: '#/components/messages/stockReserved' }
+    bindings:
+      amqp:
+        is: queue
+        queue: { name: dashboard.q, durable: true, exclusive: false, autoDelete: false, vhost: / }
+  replenishmentQueue:
+    address: replenishment.q
+    description: Cola del ReplenishmentConsumer (US-03), enlazada a inventory.stock-reserved. DLX inventory.dlx.
+    messages:
+      stockReserved: { $ref: '#/components/messages/stockReserved' }
+    bindings:
+      amqp:
+        is: queue
+        queue: { name: replenishment.q, durable: true, exclusive: false, autoDelete: false, vhost: / }
+
+operations:
+  publishStockReserved:
+    action: send
+    channel: { $ref: '#/channels/stockReserved' }
+    summary: OutboxPublisher publica una reserva confirmada (US-02).
+  publishSuggestionOpened:
+    action: send
+    channel: { $ref: '#/channels/suggestionOpened' }
+    summary: ReplenishmentConsumer abre una sugerencia de reposición (US-03).
+  publishSuggestionApproved:
+    action: send
+    channel: { $ref: '#/channels/suggestionApproved' }
+    summary: ReplenishmentService registra la aprobación humana (US-03).
+  consumeForDashboard:
+    action: receive
+    channel: { $ref: '#/channels/dashboardQueue' }
+    summary: DashboardConsumer actualiza dashboard_view (idempotente por eventId).
+  consumeForReplenishment:
+    action: receive
+    channel: { $ref: '#/channels/replenishmentQueue' }
+    summary: ReplenishmentConsumer evalúa la regla de punto de reorden (idempotente por eventId).
+
+components:
+  messages:
+    stockReserved:
+      name: inventory.stock-reserved
+      title: Stock reservado (v1)
+      correlationId: { location: '$message.payload#/correlationId' }
+      payload:
+        schemaFormat: application/schema+json;version=draft-07
+        schema: { $ref: './schemas/inventory.stock-reserved.v1.schema.json' }
+    suggestionOpened:
+      name: replenishment.suggestion-opened
+      title: Sugerencia de reposición abierta (v1)
+      correlationId: { location: '$message.payload#/correlationId' }
+      payload:
+        schemaFormat: application/schema+json;version=draft-07
+        schema: { $ref: './schemas/replenishment.suggestion-opened.v1.schema.json' }
+    suggestionApproved:
+      name: replenishment.suggestion-approved
+      title: Sugerencia de reposición aprobada (v1)
+      correlationId: { location: '$message.payload#/correlationId' }
+      payload:
+        schemaFormat: application/schema+json;version=draft-07
+        schema: { $ref: './schemas/replenishment.suggestion-approved.v1.schema.json' }

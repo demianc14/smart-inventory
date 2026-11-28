@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://smartinventory.usfq.edu.ec/events/replenishment.suggestion-opened/v1",
+  "title": "replenishment.suggestion-opened v1",
+  "description": "Emisor: smart-inventory (ReplenishmentConsumer via Outbox) cuando el disponible no vencido de un SKU cae bajo su punto de reorden. A lo sumo una sugerencia OPEN por SKU. Exchange smartinventory.events, routing key replenishment.suggestion-opened. Al-menos-una-vez: deduplicar por eventId.",
+  "type": "object",
+  "required": [
+    "eventId",
+    "eventType",
+    "schemaVersion",
+    "occurredAt",
+    "correlationId",
+    "producer",
+    "payload"
+  ],
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "eventType": {
+      "const": "replenishment.suggestion-opened"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "correlationId": {
+      "type": "string"
+    },
+    "producer": {
+      "const": "smart-inventory"
+    },
+    "payload": {
+      "type": "object",
+      "required": [
+        "suggestionId",
+        "sku",
+        "suggestedQty"
+      ],
+      "properties": {
+        "suggestionId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "sku": {
+          "type": "string"
+        },
+        "suggestedQty": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  },
+  "x-compatibility": "Agregar campos opcionales es compatible. Quitar/renombrar campos => schemaVersion 2 con doble publicacion durante la migracion."
+}

@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://smartinventory.usfq.edu.ec/events/replenishment.suggestion-approved/v1",
+  "title": "replenishment.suggestion-approved v1",
+  "description": "Emisor: smart-inventory (ReplenishmentService via Outbox) cuando un usuario con scope replenishment:approve aprueba una sugerencia OPEN. No crea la orden de compra: la aprobacion humana es la condicion para que otro sistema la cree. Exchange smartinventory.events, routing key replenishment.suggestion-approved.",
+  "type": "object",
+  "required": [
+    "eventId",
+    "eventType",
+    "schemaVersion",
+    "occurredAt",
+    "correlationId",
+    "producer",
+    "payload"
+  ],
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "eventType": {
+      "const": "replenishment.suggestion-approved"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "correlationId": {
+      "type": "string"
+    },
+    "producer": {
+      "const": "smart-inventory"
+    },
+    "payload": {
+      "type": "object",
+      "required": [
+        "suggestionId",
+        "sku",
+        "approvedBy"
+      ],
+      "properties": {
+        "suggestionId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "sku": {
+          "type": "string"
+        },
+        "approvedBy": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "x-compatibility": "Agregar campos opcionales es compatible. Quitar/renombrar campos => schemaVersion 2 con doble publicacion durante la migracion."
+}
