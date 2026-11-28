@@ -7,6 +7,7 @@ Columnas *Observado* y *Responsable* las completa el equipo en cada ejecución (
 
 | ID | Historia | Paso | Resultado esperado | Observado | Responsable |
 |---|---|---|---|---|---|
+| SAT-0 | NFR operación | `GET /v3/api-docs` | 200 (objetivo del baseline DAST) | 200 tras D-02 | _completar_ |
 | SAT-1 | US-01 | `GET /api/v1/inventory?sku=SKU-1001` | 200; `physical`, `reserved` y `available` por lote | 200, lotes con `physical/reserved/available` | _completar_ |
 | SAT-2 | NFR seguridad | Sin `X-Api-Key` / con scope insuficiente | 401 / 403 `problem+json` | 401 / 403 | _completar_ |
 | SAT-3 | US-02 | `POST /reservations` `SAT_QTY` (def. 5) u. de SKU-1001 | 201; el primer lote asignado es el no vencido con saldo que vence antes; `L-OLD` (vencido) nunca | 201; `lines[0].lotCode` = lote no vencido que vence antes (SAT-3b); `L-OLD` nunca asignado | _completar_ |
@@ -23,5 +24,6 @@ Columnas *Observado* y *Responsable* las completa el equipo en cada ejecución (
 | ID | Encontrado en | Síntoma | Causa | Corrección | Estado |
 |---|---|---|---|---|---|
 | D-01 | 3.ª ejecución seguida de `scripts/sat.sh` | SAT-7b "sugerencia: ninguna"; tras corregirlo, SAT-3 409 en la 4.ª corrida | El guion reservaba cantidades fijas (35 u. SKU-1001, 10 u. SKU-2002) y agotaba los datos semilla; además suponía que la sugerencia seguía abierta, pero SAT-8 la aprueba | SAT-3 usa `SAT_QTY` (def. 5) y valida la precondición de saldo; SAT-7 calcula la cantidad según el saldo actual; mensaje de reinicio si faltan datos. Se añadió SAT-3b (aserción FEFO real) | Corregido, 5 corridas seguidas en verde |
+| D-02 | Preparación del DAST | `GET /v3/api-docs` y Swagger UI → 500 (`NoSuchMethodError ControllerAdviceBean.<init>`) | springdoc 2.6.0 es incompatible con Spring Framework 6.2 (Boot 3.4.5); el baseline de ZAP en CI habría escaneado una página de error | springdoc 2.8.6; SAT-0 lo vigila | Corregido |
 
 Nota SAT-9: el grupo `readiness` incluye `rabbit`, así que con el broker caído la instancia se marca *no lista* (503) aunque la Outbox permitiría seguir aceptando reservas. En una plataforma que retire tráfico por readiness, una caída del broker dejaría el servicio sin reservas. Decisión pendiente: quitar `rabbit` de readiness y vigilarlo con la alerta `OutboxBacklog`.

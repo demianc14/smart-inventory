@@ -10,6 +10,10 @@ pass() { echo "PASS  $1"; }
 fail() { echo "FAIL  $1  (esperado: $2, observado: $3)"; exit 1; }
 expect() { [ "$2" = "$3" ] && pass "$1" || fail "$1" "$2" "$3"; }
 
+# SAT-0 documentacion publica: el baseline DAST la usa como objetivo (defecto D-02, docs/sat.md)
+code=$(curl -s -o /dev/null -w '%{http_code}' "$BASE_URL/v3/api-docs")
+expect "SAT-0 GET /v3/api-docs => 200" 200 "$code"
+
 # SAT-1 consulta de stock (US-01)
 code=$(curl -s -o /tmp/sat_inv.json -w '%{http_code}' -H "X-Api-Key: $OPS_KEY" "$BASE_URL/api/v1/inventory?sku=SKU-1001&sort=expiresOn")
 expect "SAT-1 GET inventory => 200" 200 "$code"

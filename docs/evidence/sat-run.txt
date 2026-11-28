@@ -1,3 +1,4 @@
+PASS  SAT-0 GET /v3/api-docs => 200
 PASS  SAT-1 GET inventory => 200
 PASS  SAT-2a sin X-Api-Key => 401
 PASS  SAT-2b ops-console sin scope reserve => 403
@@ -13,4 +14,4 @@ PASS  SAT-7b sugerencia OPEN para SKU-2002
 PASS  SAT-7c una sola sugerencia abierta (sin duplicados)
 PASS  SAT-8a approve => 200
 PASS  SAT-8b approve repetido => 409
-SAT completado: 2026-11-28T16:31:36Z
+SAT completado: 2026-11-28T16:43:45Z
