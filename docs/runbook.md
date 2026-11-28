@@ -12,7 +12,7 @@
 2. **Salud de dependencias:** `GET /actuator/health/readiness` (DB y broker).
 3. **Outbox:** `select count(*) from outbox where published_at is null;` o la métrica `smartinventory_outbox_pending`. Si crece → el publicador no llega al broker.
 4. **Broker:** consola `:15672`: profundidad y antigüedad de `dashboard.q` / `replenishment.q`, tasa de reintentos y contenido de `inventory.dlq`.
-5. **Trazas:** buscar el `traceId` del log para ver el span donde se consume el tiempo.
+5. **Trazas:** copiar el `traceId` del log y abrirlo en Jaeger (`http://localhost:16686/trace/<traceId>`). La Outbox corta la traza: la petición HTTP y la publicación/consumo son dos trazas distintas, unidas por el mismo `requestId`/`correlationId`.
 
 ## 3. Mitigación segura
 | Causa | Acción |

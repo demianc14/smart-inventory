@@ -1,9 +1,10 @@
-# mvn -B verify — 2026-11-28T16:27:33Z, JDK 25.0.2, Docker 29.8.2
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.198 s -- in ec.usfq.smartinventory.contract.OpenApiContractTest
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in ec.usfq.smartinventory.ratelimit.RateLimiterComparisonTest
-[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in ec.usfq.smartinventory.domain.FefoAllocationPolicyTest
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in ec.usfq.smartinventory.domain.ReorderPointRuleTest
-[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 36.56 s -- in ec.usfq.smartinventory.ReservationFlowIT
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+# mvn -B clean verify — 2026-11-28T16:58:33Z, Maven en JDK 25.0.2 (release 21), Docker 29.8.2
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.132 s -- in ec.usfq.smartinventory.contract.AsyncApiContractTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.086 s -- in ec.usfq.smartinventory.contract.OpenApiContractTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in ec.usfq.smartinventory.ratelimit.RateLimiterComparisonTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in ec.usfq.smartinventory.domain.FefoAllocationPolicyTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in ec.usfq.smartinventory.domain.ReorderPointRuleTest
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.200 s -- in ec.usfq.smartinventory.ReservationFlowIT
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
 [INFO] BUILD SUCCESS

@@ -9,9 +9,9 @@ PASS  SAT-4b misma reservationId
 PASS  SAT-5 stock insuficiente => 409
 PASS  SAT-5b code INSUFFICIENT_STOCK
 PASS  SAT-6 dashboard refleja SKU-1001 con lastUpdatedAt
-PASS  SAT-7a reserva SKU-2002 (1 u.) => 201
+PASS  SAT-7a reserva SKU-2002 (10 u.) => 201
 PASS  SAT-7b sugerencia OPEN para SKU-2002
 PASS  SAT-7c una sola sugerencia abierta (sin duplicados)
 PASS  SAT-8a approve => 200
 PASS  SAT-8b approve repetido => 409
-SAT completado: 2026-11-28T16:43:45Z
+SAT completado: 2026-11-28T16:58:54Z
