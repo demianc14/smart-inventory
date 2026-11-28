@@ -30,6 +30,7 @@ services:
       DB_PASSWORD: ${DB_PASSWORD:-inventory}
       RABBIT_HOST: rabbitmq
       RATE_LIMIT_STRATEGY: ${RATE_LIMIT_STRATEGY:-token-bucket}
+      OTLP_ENDPOINT: http://jaeger:4318/v1/traces
     ports: ["${APP_PORT:-8080}:8080"]
 
   prometheus:
@@ -41,5 +42,14 @@ services:
 
   grafana:
     image: grafana/grafana:11.2.0
+    volumes:
+      - ./ops/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./ops/grafana/dashboards:/var/lib/grafana/dashboards:ro
     ports: ["3000:3000"]
     depends_on: [prometheus]
+
+  jaeger:                              # recibe trazas OTLP de la app; UI en :16686
+    image: jaegertracing/all-in-one:1.62.0
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+    ports: ["16686:16686"]

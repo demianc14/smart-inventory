@@ -8,3 +8,10 @@ scrape_configs:
     static_configs: [{ targets: ["app:8080"] }]
   - job_name: rabbitmq
     static_configs: [{ targets: ["rabbitmq:15692"] }]
+  # Metricas por cola (rabbitmq_detailed_queue_*): las usan las alertas de DLQ y de cola envejecida.
+  # /metrics solo trae agregados, sin la etiqueta "queue".
+  - job_name: rabbitmq-queues
+    metrics_path: /metrics/detailed
+    params:
+      family: [queue_coarse_metrics]
+    static_configs: [{ targets: ["rabbitmq:15692"] }]
