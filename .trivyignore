@@ -1,0 +1,12 @@
+# Excepciones aceptadas de Trivy. Formato: CVE, motivo, responsable, fecha de revision.
+# Detalle en docs/security-findings.md (riesgos aceptados). Aceptadas por Demian Cruz el 2026-11-30.
+
+# spring-webmvc 6.2.19: RCE via XsltView. Solo corregido en Spring Framework 7.0.9 (Boot 4).
+# No aplica: API REST JSON; no usa XsltView, ViewResolver ni plantillas (grep en src/main).
+# Responsable: Demian Cruz. Revisar al migrar a Spring Boot 4 o antes del 2027-03-01.
+CVE-2026-47884
+
+# spring-webmvc/webflux: corrupcion de stream SSE con vistas. Solo corregido en 7.0.9.
+# No aplica: no hay SseEmitter, text/event-stream ni WebFlux.
+# Responsable: Demian Cruz. Revisar al migrar a Spring Boot 4 o antes del 2027-03-01.
+CVE-2026-47890

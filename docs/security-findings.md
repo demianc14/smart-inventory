@@ -36,6 +36,8 @@
 
 ## Riesgos aceptados y conocidos
 
+- **CVE en dependencias (Trivy, CI 2026-11-30):** el pipeline detectó 5 HIGH (pgjdbc, actuator) y 7 CRITICAL en la imagen (Tomcat, spring-webmvc). Se corrigieron 10 subiendo versiones (Spring Boot 3.5.16, pgjdbc 42.7.15, Tomcat 10.1.62). Los 2 restantes, `CVE-2026-47884` (RCE vía `XsltView`) y `CVE-2026-47890` (SSE con vistas), solo tienen parche en Spring Framework 7 (Boot 4). Se aceptan en `.trivyignore` porque la app no usa `XsltView`, `ViewResolver`, plantillas, `SseEmitter` ni WebFlux. Responsable: Demian Cruz. Revisión: al migrar a Boot 4 o antes del 2027-03-01.
+
 - **Autorización horizontal:** las API keys identifican sistemas, no usuarios finales; no hay recursos "de otro usuario" que aislar más allá del scope. Si se agregan usuarios (OIDC/JWT), habría que filtrar reservas por cliente.
 - **Rate limit en memoria por instancia:** con N réplicas el límite efectivo es N × límite (ADR 0003).
 - **Peticiones sin credenciales no se limitan** (el 401 ocurre antes del limitador); mitigación esperada en el borde (proxy/WAF).
